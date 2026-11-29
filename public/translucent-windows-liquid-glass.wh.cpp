@@ -2,7 +2,7 @@
 // @id              liquid-glass-windows11
 // @name            Liquid Glass Windows 11
 // @description     Enables Apple-style Liquid Glass & native translucent effects in Windows 11
-// @version         1.8.3-liquidglass
+// @version         1.8.4-liquidglass
 // @author          Superuser_exe
 // @github          https://github.com/er-del
 // @homepage        https://github.com/er-del/liquid_glass_window11_mod
@@ -12,77 +12,45 @@
 
 // ==WindhawkModReadme==
 /*
+# Liquid Glass Windows 11
 
-### ⚠️ FAQ section below ⚠️
-### ❗For any excluded process, if the global "New system colors" setting is enabled, please add the excluded processes to the process rules in the mod settings instead.❗
+Native **Apple macOS-inspired Liquid Glass** and translucent DWM composition effects for Windows 11 (`22H2+`), customized by [Superuser_exe](https://github.com/er-del) on top of [Translucent Windows](https://github.com/ramensoftware/windhawk-mods/blob/main/mods/translucent-windows.wh.cpp) (`v1.8.2`) by [Undisputed00x](https://github.com/Undisputed00x).
 
-- ## Theme Customization
-| **Default cleartype text** | **Greyscale text** |
-|:---:|:---:|
-| ![Cleartype](https://i.imgur.com/utajxyq.png) | ![Greyscale](https://i.imgur.com/0OelxZH.png) |
+## What's New in Liquid Glass Edition
 
-| **Default text** | **Alpha blended text** |
-|:---:|:---:|
-| ![Default](https://i.imgur.com/ZgrJMgP.png) | ![Composited](https://i.imgur.com/4lQU2a4.png) |
+* **Crystal-Clear Optical Translucency (`liquid_glass`)** — Uses the modern DWM acrylic composition pass with tuned low-opacity crystal tints (`clear` / `crystal` / `frosted`) so wallpapers and behind-window content shine through without muddy haze, and remains live even when unfocused.
+* **Adaptive Specular Edge Rims (`DWMWA_BORDER_COLOR`)** — Applies bright white / ice-white luminous rims to active windows and dims inactive windows smoothly, automatically reacting to Windows Light and Dark mode changes.
+* **macOS-Style Corner Curvature (`DWMWA_WINDOW_CORNER_PREFERENCE`)** — Supports `Rounded`, `Subtle Rounded`, or `System Default` window geometry.
+* **Direct2D Liquid Capsule Controls** — When *Windows theme custom rendering* is enabled, push buttons, tabs, and menu highlights receive subtle top-lit specular gradients and rounded capsule styling.
+* **Zero-Disturbance Safety Guards** — No overlay windows or extra render processes; maximized windows automatically switch borders to `DWMWA_COLOR_NONE` to stop monitor-edge bleed, custom tint alpha is safely clamped `>= 0x0D` against Win11 black-screen blur bugs, and unloading the mod cleanly restores original window attributes.
 
-| **Default themed controls** | **Custom themed controls** |
-|:---:|:---:|
-| ![Default Theme](https://i.imgur.com/8hYI1DZ.png) | ![Custom Theme](https://i.imgur.com/vWbelew.png) |
+## Quick Setup (Windows 11 Prerequisites)
 
-- ## Translucent effects
-| **Blur (AccentBlurBehind)** | **Acrylic (SystemBackdrop)** |
-|:---:|:---:|
-| ![AccentBlurBehind](https://i.imgur.com/tSf5ztk.png) | ![Acrylic SystemBackdrop](https://i.imgur.com/YNktLTu.png) |
+1. Open **Windows Settings → Personalization → Colors** and verify **Transparency effects** is **On**.
+2. Open **System → Power & battery** and make sure **Energy saver** is **Off** (Energy Saver disables DWM composition blur).
+3. Install **Liquid Glass Windows 11** in Windhawk, click **Compile mod**, and select **Liquid Glass (Apple macOS)** under **Background effects**.
+4. For **New system colors (`SetSysColors`)**: if any app looks wrong (for example `mspaint.exe`), add it under **Process Rules** with *ThemeBackground* off and *Background effects* set to `Default` instead of using Windhawk's global process exclusion list.
 
-| **Mica (SystemBackdrop)** | **MicaAlt (SystemBackdrop)** |
-|:---:|:---:|
-| ![Mica](https://i.imgur.com/1ciJJck.png) | ![MicaTabbed](https://i.imgur.com/5Dxj5PS.png) |
+## Backdrop Modes
 
-## Credits 
-Customized Liquid Glass edition by [Superuser_exe](https://github.com/er-del), built on the original [Translucent Windows](https://github.com/ramensoftware/windhawk-mods/blob/main/mods/translucent-windows.wh.cpp) v1.8.2 mod by [Undisputed00x](https://github.com/Undisputed00x).
-#
-The custom theme is a close copy of the Rectify 11 theme created by [WinExperiments](https://github.com/WinExperiments).
-#
-The inspiration for this mod came from the awesome Windows effects customization projects of [Maplespe](https://github.com/Maplespe) and [ALTaleX531](https://github.com/ALTaleX531).
-#
-Thanks also to [m417z](https://github.com/m417z) for his help and input in completing the mod.
+| Mode | Visual Behavior | Unfocused State |
+|:---|:---|:---|
+| **Liquid Glass** | Clear crystal refraction + specular DWM border rim | Stays live translucent |
+| **Blur (AccentBlurBehind)** | Classic Windows 10/11 blur with ARGB color blend | Stays live blurred |
+| **Acrylic (SystemBackdrop)** | Native WinUI/DWM transient acrylic | Turns solid gray |
+| **Mica / MicaAlt** | Subtle desktop-wallpaper ambient tint | Stays tinted |
 
-## FAQ
+## Compatibility Notes
 
-* ⚠️Use Windows 11 File Explorer Styler mod and select the Translucent Explorer11 theme
-in order to get translucent WinUI parts of the new file explorer.⚠️
+* Modern WinUI 3 / UWP, Electron, Chromium, or Qt apps with custom chrome may require dedicated stylers (such as *Windows 11 File Explorer Styler* using *Translucent Explorer11*) for full translucency.
+* If custom theme colors linger after disabling *New system colors*, toggle your Windows Light/Dark theme once or clear `HKEY_CURRENT_USER\Control Panel\Colors`.
+* ARM64 systems are partially supported. Works best on Windows 11 22H2 / 23H2 / 24H2+.
 
-* ❗The new system colors setting option adjusts the [system colors](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor) 
-in order to blend with the background translucency / custom theme rendering. 
-This setting option overrides any process exclusion as these colors are applied system-wide using 
-the [SetSysColor](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setsyscolors) API.
-Intercepting and changing the system colors in a proper way is quite difficult, more details
-in another software project that faced the same problem: https://github.com/namazso/SecureUxTheme/issues/9#issuecomment-611897882 ❗
+## Credits
 
-* ⚠️Set a process rule in the mod's settings with custom theme rendering disabled, in order to reset (if possible) the custom system colors to default for the target process.⚠️
-
-* ❗The Windows custom theme rendering also fixes invisible text by restoring alpha and modifying text colors.
-Extending effects to the entire window can result in text being barely readable or even invisible in some cases. 
-Enabling HDR, 10bit color depth output, having a black color, or a white background behind the window can cause this. 
-This is because most GDI rendering operations ignore or do not preserve alpha values.❗
-
-* ⚠️Prerequisited windows settings to enable the background effects⚠️
-    - Transparency effects enabled
-    - Energy saver disabled
-#
-* ⚠️The background effects do not affect most modern windows (UWP/WinUI), 
-apps with different front-end rendering (e.g Qt, Electron, Chromium etc.. programs) and native windows with hardcoded colors.⚠️
-
-* ⚠️If parts of the Windows UI colors remain modified after disabling the modification, this is happening when new system colors are applied in a selected Windows custom theme.
-Changing the theme to the default and vice versa fixes the problem. As a last resort, you can delete the registry key HKEY_CURRENT_USER\Control Panel\Colors and reboot.⚠️
-
-* ⚠️ARM64 system is only partially supported.⚠️
-
-* ❕The blur effect may show a bleeding effect at the edges of a window when maximized or snapped to the edge of the screen. 
-This is caused by default by the AccentBlur API.❕
-
-* ✨The mod works best on the default dark theme.✨
-
+* **Liquid Glass Fork & Presets**: [Superuser_exe (er-del)](https://github.com/er-del/liquid_glass_window11_mod)
+* **Base Mod (Translucent Windows v1.8.2)**: [Undisputed00x](https://github.com/Undisputed00x)
+* **Theme & Architecture Inspiration**: [WinExperiments](https://github.com/WinExperiments) (Rectify11), [Maplespe](https://github.com/Maplespe), [ALTaleX531](https://github.com/ALTaleX531), and [m417z](https://github.com/m417z)
 */
 // ==/WindhawkModReadme==
 
@@ -135,7 +103,7 @@ This is caused by default by the AccentBlur API.❕
       - clear: Clear Water (High Transparency)
       - crystal: Apple Crystal (Balanced)
       - frosted: Deep Frost
-    - LiquidGlassTint: "0E0C121C"
+    - LiquidGlassTint: "10F2F8FF"
       $name: 🔷 Liquid Glass custom crystal tint
       $description: >-
         Custom glass tint in ARGB hexadecimal format (e.g. 22121824 for dark obsidian glass,
@@ -861,15 +829,15 @@ static DWORD ComputeLiquidGlassTint(BOOL isActive)
     if (g_settings.LiquidGlassAutoTheme)
     {
         // Format is 0xAABBGGRR for ACCENT_POLICY.GradientColor
-        // Low alpha keeps live refraction bright and vivid like Apple Liquid Glass
+        // Clear & Crystal modes use a subtle silvery-white specular sheen so dark wallpapers glow like clear glass
         if (g_IsSysThemeDarkMode)
         {
             if (g_settings.LiquidGlassClarity == 0)
-                tint = isActive ? 0x0E1E120A : 0x0D1A100A;
+                tint = isActive ? 0x10FFF8F2 : 0x0DFCF4EC;
             else if (g_settings.LiquidGlassClarity == 2)
                 tint = isActive ? 0x28241812 : 0x22201612;
             else
-                tint = isActive ? 0x1620140E : 0x131C120C;
+                tint = isActive ? 0x1AFFF4E8 : 0x14F5EAE0;
         }
         else
         {
@@ -5475,7 +5443,8 @@ VOID EnableLiquidGlass(HWND hWnd)
             DeleteObject(hRgn);
 
         accentPolicy.AccentState = ACCENT_STATE_ENABLE_ACRYLICBLURBEHIND;
-        accentPolicy.AccentFlags = ACCENT_FLAG_ENABLE_MODERN_ACRYLIC_RECIPE;
+        // Skip ACCENT_FLAG_ENABLE_MODERN_ACRYLIC_RECIPE in clear/crystal so Win11 doesn't apply dark murky luminosity fog
+        accentPolicy.AccentFlags = (g_settings.LiquidGlassClarity == 2) ? ACCENT_FLAG_ENABLE_MODERN_ACRYLIC_RECIPE : ACCENT_FLAG_NONE;
         if (!IsZoomed(hWnd))
             accentPolicy.AccentFlags |= ACCENT_FLAG_ENABLE_BORDER;
         accentPolicy.GradientColor = static_cast<INT>(ComputeLiquidGlassTint(isActive));

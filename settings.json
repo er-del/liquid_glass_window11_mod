@@ -1,0 +1,17 @@
+{
+  "RenderingMod.ThemeBackground": 1,
+  "RenderingMod.SysColors": 1,
+  "RenderingMod.AccentColorControls": 1,
+  "BackgroundEffects.type": "liquid_glass",
+  "BackgroundEffects.AccentBlurBehind": "3A232323",
+  "BackgroundEffects.LiquidGlassAutoTheme": 1,
+  "BackgroundEffects.LiquidGlassClarity": "clear",
+  "BackgroundEffects.LiquidGlassTint": "10F2F8FF",
+  "BackgroundEffects.LiquidGlassRimColor": "FFFFFFFF",
+  "BackgroundEffects.LiquidGlassCornerStyle": "round",
+  "FlyoutsEffects": 1,
+  "RuledPrograms[0].target": "mspaint.exe",
+  "RuledPrograms[0].RenderingMod.ThemeBackground": 0,
+  "RuledPrograms[0].RenderingMod.AccentColorControls": 0,
+  "RuledPrograms[0].BackgroundEffects.type": "none"
+}

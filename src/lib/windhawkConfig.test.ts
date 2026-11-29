@@ -141,3 +141,31 @@ BorderColor:
   assert.equal(resJson.config.liquidGlassTint, '0E0C121C');
   assert.equal(resJson.config.ruledPrograms[0].target, 'cmd.exe');
 });
+
+import { generateRepoFiles } from './repoFiles';
+import { createZipBytes } from './zipBuilder';
+
+test('generateRepoFiles produces complete repo docs and zip archive with valid PK header', () => {
+  const files = generateRepoFiles(DEFAULT_CONFIG, '// ==WindhawkMod==\n// ==/WindhawkMod==');
+  const names = files.map((f) => f.filename);
+  assert.deepEqual(names, [
+    'README.md',
+    'settings.json',
+    'explorer-styler-liquid-glass.yaml',
+    'CHANGELOG.md',
+    'LICENSE',
+    'liquid-glass-windows11.wh.cpp',
+  ]);
+  const readme = files[0].content;
+  assert.match(readme, /Superuser_exe/);
+  assert.match(readme, /er-del/);
+  assert.match(readme, /mspaint\.exe/);
+  assert.match(readme, /explorer-styler-liquid-glass\.yaml/);
+
+  const zip = createZipBytes(files.map((f) => ({ name: f.filename, content: f.content })));
+  assert.equal(zip[0], 0x50); // 'P'
+  assert.equal(zip[1], 0x4b); // 'K'
+  assert.equal(zip[2], 0x03);
+  assert.equal(zip[3], 0x04);
+  assert.ok(zip.length > 2000);
+});

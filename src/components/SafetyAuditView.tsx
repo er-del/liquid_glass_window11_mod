@@ -40,9 +40,9 @@ const SAFEGUARDS = [
 
 const INSTALL_STEPS = [
   'Verify Windows 11 Settings -> Personalization -> Colors -> Transparency effects is On, and Power & battery -> Energy saver is Off.',
-  'Download the customized translucent-windows-liquid-glass.wh.cpp file using the button above.',
-  'Open Windhawk -> Click "Create a new mod" (or open your existing Translucent Windows mod -> Edit mod source) and paste the complete .wh.cpp contents.',
-  'Click "Compile mod" and exit editing mode. Select "Liquid Glass (Apple macOS)" in Mod Settings -> Background effects.',
+  'Download liquid-glass-windows11.wh.cpp (or the complete GitHub Repo Bundle .zip inside Mod Code -> GitHub Repo Kit).',
+  'Open Windhawk -> Create a new mod (or Edit mod source), paste the .wh.cpp contents, click Compile mod, then paste settings.json under Advanced -> Mod settings.',
+  'For File Explorer tabs, command bar, address bar & search capsules on Win11 22H2–24H2: install Windows 11 File Explorer Styler, set its Translucent background to Windows default, and paste explorer-styler-liquid-glass.yaml (Textual mode).',
 ];
 
 export const SafetyAuditView: React.FC<SafetyAuditViewProps> = ({ onDownloadCpp }) => {
@@ -55,7 +55,7 @@ export const SafetyAuditView: React.FC<SafetyAuditViewProps> = ({ onDownloadCpp 
               Windows 11 DWM Safety Audit &amp; Installation
             </h1>
             <p className="text-sm text-slate-600 mt-1">
-              Engineering verification for running Translucent Windows v1.8.3-liquidglass safely on your live Windows 11 system.
+              Engineering verification for running Liquid Glass Windows 11 v1.8.3-liquidglass (Superuser_exe / er-del) safely on Windows 11.
             </p>
           </div>
           <button

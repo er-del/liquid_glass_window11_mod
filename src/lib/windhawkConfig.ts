@@ -94,13 +94,13 @@ export const LIQUID_GLASS_PRESETS: Array<{
 }> = [
   {
     name: 'Clear Water',
-    tintArgb: '0E0C121C',
+    tintArgb: '10F2F8FF',
     rimHex: 'FFEEF6FF',
     clarity: 'clear',
   },
   {
     name: 'Apple Crystal',
-    tintArgb: '140E1420',
+    tintArgb: '1AE8F4FF',
     rimHex: 'DCECF4FF',
     clarity: 'crystal',
   },
@@ -123,7 +123,7 @@ export const DEFAULT_CONFIG: ModStudioConfig = {
   liquidGlassAutoTheme: true,
   liquidGlassClarity: 'clear',
   liquidGlassRefraction: 72,
-  liquidGlassTint: '0E0C121C',
+  liquidGlassTint: '10F2F8FF',
   liquidGlassRimColor: 'FFFFFFFF',
   liquidGlassCornerStyle: 'round',
   accentBlurBehindColor: '3A232323',
@@ -222,15 +222,15 @@ export function computePreviewOptics(
       ? darkMode
         ? config.liquidGlassClarity === 'clear'
           ? isActive
-            ? '0E0A121E'
-            : '0D0A101A'
+            ? '10F2F8FF'
+            : '0DECF4FC'
           : config.liquidGlassClarity === 'frosted'
             ? isActive
               ? '28121824'
               : '22121620'
             : isActive
-              ? '160E1420'
-              : '130C121C'
+              ? '1AE8F4FF'
+              : '14E0EAF5'
         : config.liquidGlassClarity === 'clear'
           ? isActive
             ? '12FFFFFF'

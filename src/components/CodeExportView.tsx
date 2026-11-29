@@ -1,11 +1,13 @@
 import React, { useState, useMemo } from 'react';
-import { Copy, Check, Download, Search, Upload } from 'lucide-react';
+import { Copy, Check, Download, Search, Upload, FolderArchive } from 'lucide-react';
 import {
   ModStudioConfig,
   customizeWhCppSource,
   generateWindhawkSettingsJson,
   parseAndMergeWindhawkConfig,
 } from '../lib/windhawkConfig';
+import { generateRepoFiles } from '../lib/repoFiles';
+import { createZipBytes } from '../lib/zipBuilder';
 
 interface CodeExportViewProps {
   config: ModStudioConfig;
@@ -91,9 +93,10 @@ export const CodeExportView: React.FC<CodeExportViewProps> = ({
   onRetryLoad,
   onDownloadCpp,
 }) => {
-  const [subTab, setSubTab] = useState<'patch' | 'full' | 'json'>('patch');
+  const [subTab, setSubTab] = useState<'patch' | 'full' | 'json' | 'repo'>('patch');
+  const [selectedRepoFile, setSelectedRepoFile] = useState<string>('README.md');
   const [searchQuery, setSearchQuery] = useState('');
-  const [copiedKey, setCopiedKey] = useState<'full' | 'json' | 'patch' | null>(null);
+  const [copiedKey, setCopiedKey] = useState<'full' | 'json' | 'patch' | 'repo' | null>(null);
   const [showImporter, setShowImporter] = useState(false);
   const [importText, setImportText] = useState('');
   const [importNote, setImportNote] = useState<string | null>(null);
@@ -104,6 +107,11 @@ export const CodeExportView: React.FC<CodeExportViewProps> = ({
   }, [baseCpp, config]);
 
   const settingsJson = useMemo(() => generateWindhawkSettingsJson(config), [config]);
+  const repoFiles = useMemo(() => generateRepoFiles(config, baseCpp), [config, baseCpp]);
+  const activeRepoFile = useMemo(
+    () => repoFiles.find((f) => f.filename === selectedRepoFile) ?? repoFiles[0],
+    [repoFiles, selectedRepoFile]
+  );
 
   const filteredLines = useMemo(() => {
     if (!customizedCpp) return [];
@@ -118,7 +126,7 @@ export const CodeExportView: React.FC<CodeExportViewProps> = ({
       .slice(0, 220);
   }, [customizedCpp, searchQuery]);
 
-  const copyText = async (text: string, key: 'full' | 'json' | 'patch') => {
+  const copyText = async (text: string, key: 'full' | 'json' | 'patch' | 'repo') => {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedKey(key);
@@ -128,12 +136,33 @@ export const CodeExportView: React.FC<CodeExportViewProps> = ({
     }
   };
 
-  const handleDownloadJson = () => {
-    const blob = new Blob([settingsJson], { type: 'application/json;charset=utf-8' });
+  const downloadFile = (filename: string, content: string, mime = 'text/plain;charset=utf-8') => {
+    const blob = new Blob([content], { type: mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'translucent-windows-liquid-glass.settings.json';
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleDownloadJson = () => {
+    downloadFile('settings.json', settingsJson, 'application/json;charset=utf-8');
+  };
+
+  const handleDownloadRepoZip = () => {
+    const zipBytes = createZipBytes(
+      repoFiles.map((f) => ({ name: f.filename, content: f.content }))
+    );
+    const copy = new Uint8Array(zipBytes.byteLength);
+    copy.set(zipBytes);
+    const blob = new Blob([copy.buffer], { type: 'application/zip' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'liquid-glass-windows11-repo.zip';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -188,11 +217,12 @@ export const CodeExportView: React.FC<CodeExportViewProps> = ({
 
         {/* Sub-tabs */}
         <div className="flex flex-wrap items-center justify-between gap-4 pt-4 pb-4">
-          <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg">
             {[
               { id: 'patch' as const, label: 'Liquid Glass C++ Architecture' },
               { id: 'full' as const, label: 'Full Mod Source (.wh.cpp)' },
               { id: 'json' as const, label: 'Windhawk Settings JSON' },
+              { id: 'repo' as const, label: 'GitHub Repo Kit' },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -354,6 +384,83 @@ export const CodeExportView: React.FC<CodeExportViewProps> = ({
             <pre className="bg-slate-950 text-slate-100 rounded-xl p-4 text-xs font-mono overflow-x-auto leading-relaxed">
               <code>{settingsJson}</code>
             </pre>
+          </div>
+        )}
+
+        {subTab === 'repo' && activeRepoFile && (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div>
+                <h2 className="text-sm font-semibold text-slate-900">
+                  Complete GitHub Repository Kit (er-del/liquid_glass_window11_mod)
+                </h2>
+                <p className="text-xs text-slate-600 mt-0.5">
+                  Includes README.md, settings.json, CHANGELOG.md, LICENSE, and liquid-glass-windows11.wh.cpp ready to push.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleDownloadRepoZip}
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <FolderArchive className="w-3.5 h-3.5" />
+                <span>Download Repo Bundle (.zip)</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-4 items-start">
+              <div className="space-y-1.5">
+                {repoFiles.map((file) => {
+                  const active = activeRepoFile.filename === file.filename;
+                  return (
+                    <button
+                      key={file.filename}
+                      type="button"
+                      onClick={() => setSelectedRepoFile(file.filename)}
+                      className={`w-full text-left px-3 py-2 rounded-lg border text-xs transition-colors cursor-pointer ${
+                        active
+                          ? 'border-blue-600 bg-blue-50 text-blue-900'
+                          : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      }`}
+                    >
+                      <div className="font-mono font-semibold truncate">{file.label}</div>
+                      <div className="text-[11px] opacity-80 mt-0.5 line-clamp-2">{file.description}</div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="space-y-2 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                  <span className="font-mono font-medium text-slate-800">{activeRepoFile.filename}</span>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => downloadFile(activeRepoFile.filename, activeRepoFile.content)}
+                      className="inline-flex items-center gap-1.5 text-slate-700 hover:text-slate-900 font-medium cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Download {activeRepoFile.filename}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => copyText(activeRepoFile.content, 'repo')}
+                      className="inline-flex items-center gap-1.5 text-blue-600 hover:underline cursor-pointer"
+                    >
+                      {copiedKey === 'repo' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{copiedKey === 'repo' ? 'Copied File' : 'Copy File'}</span>
+                    </button>
+                  </div>
+                </div>
+                <pre className="bg-slate-950 text-slate-100 rounded-xl p-4 text-xs font-mono overflow-auto max-h-[480px] leading-relaxed">
+                  <code>
+                    {activeRepoFile.filename.endsWith('.wh.cpp')
+                      ? `${activeRepoFile.content.split('\n').slice(0, 140).join('\n')}\n\n// ... (${activeRepoFile.content.split('\n').length} total lines — use Download above or .zip bundle)`
+                      : activeRepoFile.content}
+                  </code>
+                </pre>
+              </div>
+            </div>
           </div>
         )}
       </div>

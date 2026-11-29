@@ -1,0 +1,81 @@
+# Companion configuration for "Windows 11 File Explorer Styler" (by m417z)
+# Required on Windows 11 22H2/23H2/24H2 so File Explorer's WinUI 3 tabs, address bar,
+# search box, and command bar become rounded specular Liquid Glass pills instead of dark boxes.
+#
+# Usage:
+# 1. Install "Windows 11 File Explorer Styler" in Windhawk alongside "Liquid Glass Windows 11".
+# 2. Set "Translucent background effect" in File Explorer Styler to "Windows default" (let Liquid Glass Windows 11 handle DWM).
+# 3. Switch Settings to Textual Mode, paste this YAML, and click Save settings.
+
+controlStyles:
+  - target: CommandBar#FileExplorerCommandBar
+    styles:
+      - Background=Transparent
+      - HorizontalAlignment=1
+  - target: CommandBar#FileExplorerSecondaryCommandBar
+    styles:
+      - Background=Transparent
+      - MinHeight=0
+  - target: FileExplorerExtensions.CommandBarControl_Wave1 > Grid, Grid#CommandBarControlRootGrid
+    styles:
+      - Background=Transparent
+  - target: Grid#NavigationBarControlGrid
+    styles:
+      - Background=Transparent
+  - target: Grid#TabContainerGrid > Border#LeftBottomBorderLine
+    styles:
+      - Visibility=Collapsed
+  - target: Grid#TabContainerGrid > Border#RightBottomBorderLine
+    styles:
+      - Visibility=Collapsed
+  - target: TabViewItem
+    styles:
+      - Margin=0,0,8,0
+  - target: TabViewItem > Grid#LayoutRoot
+    styles:
+      - CornerRadius=12
+      - Margin=2,4,0,4
+      - Height=27
+      - BorderThickness=1
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#80ffffff" Offset="0.0" /><GradientStop Color="{ThemeResource SurfaceStrokeColorDefault}" Offset="0.55" /><GradientStop Color="#80ffffff" Offset="1" /></LinearGradientBrush>
+  - target: TabViewItem > Grid#LayoutRoot > Grid#TabContainer
+    styles:
+      - Background=Transparent
+      - BorderThickness=0
+  - target: TabViewItem > Grid#LayoutRoot@CommonStates
+    styles:
+      - Background@Selected:=<WindhawkBlur BlurAmount="15" TintColor="#25ffffff" />
+      - Background@PointerOverSelected:=<WindhawkBlur BlurAmount="15" TintColor="#35ffffff" />
+      - Background@Normal:=<WindhawkBlur BlurAmount="15" TintColor="#15ffffff" />
+  - target: Grid#PART_LayoutRoot
+    styles:
+      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#25ffffff" />
+      - CornerRadius=14
+      - BorderThickness=1
+      - Margin=2
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#80ffffff" Offset="0.0" /><GradientStop Color="{ThemeResource SurfaceStrokeColorDefault}" Offset="0.55" /><GradientStop Color="#80ffffff" Offset="1" /></LinearGradientBrush>
+  - target: AutoSuggestBox#FileExplorerSearchBox > Grid#LayoutRoot > TextBox > Grid@CommonStates > Border#BorderElement
+    styles:
+      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#25ffffff" />
+      - CornerRadius=14
+      - BorderThickness=1
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#80ffffff" Offset="0.0" /><GradientStop Color="{ThemeResource SurfaceStrokeColorDefault}" Offset="0.55" /><GradientStop Color="#80ffffff" Offset="1" /></LinearGradientBrush>
+  - target: Microsoft.UI.Xaml.Controls.AppBarButton
+    styles:
+      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#25ffffff" />
+      - CornerRadius=12
+      - BorderThickness=1
+      - Margin=3,0,3,1
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#80ffffff" Offset="0.0" /><GradientStop Color="{ThemeResource SurfaceStrokeColorDefault}" Offset="0.55" /><GradientStop Color="#80ffffff" Offset="1" /></LinearGradientBrush>
+  - target: Microsoft.UI.Xaml.Controls.AppBarToggleButton
+    styles:
+      - Background:=<WindhawkBlur BlurAmount="15" TintColor="#25ffffff" />
+      - CornerRadius=12
+      - BorderThickness=1
+      - Margin=3,0,3,1
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#80ffffff" Offset="0.0" /><GradientStop Color="{ThemeResource SurfaceStrokeColorDefault}" Offset="0.55" /><GradientStop Color="#80ffffff" Offset="1" /></LinearGradientBrush>
+  - target: Grid#DetailsViewControlRootGrid
+    styles:
+      - Margin=12,8,12,8
+      - Background:=<WindhawkBlur BlurAmount="20" TintColor="#1Affffff" TintOpacity="0.25"/>
+      - CornerRadius=14

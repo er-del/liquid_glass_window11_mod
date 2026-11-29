@@ -1,0 +1,8 @@
+{
+  "name": "Translucent Windows — Liquid Glass Studio",
+  "description": "Customize and export the Windhawk Translucent Windows v1.8.3 mod with Apple macOS Liquid Glass optics, live desktop preview, and Windows 11 DWM safety verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
